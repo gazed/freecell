@@ -131,7 +131,7 @@ func createGame(eng *vu.Engine, ww, wh int, save *Save) *game {
 
 	// create the 3D scene
 	gm.scene = eng.AddScene(vu.Scene3D)
-	gm.light = gm.scene.AddLight(vu.DirectionalLight).SetAt(-1, -1, -2)
+	gm.light = gm.scene.AddLight(vu.SunLight).SetAt(-1, -1, -2)
 	gm.light.SetLight(1.0, 1.0, 1.0, 1.0) // RGB 0:1, Intensity 0:up
 
 	// place a 3D board quad behind the cards.
