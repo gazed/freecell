@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText : © 2025 Galvanized Logic Inc.
-// SPDX-License-Identifier: BSD-2-Clause
+// SPDX-License-Identifier: MIT
 
 package main
 
@@ -92,7 +92,7 @@ func createGame(eng *vu.Engine, ww, wh int, save *Save) *game {
 	gm.logic = &logic{}
 
 	// load 2D assets
-	eng.ImportAssets("icon.shd", "tint.shd")                          // shaders
+	eng.ImportAssets("image2D.shd", "tint.shd")                       // shaders
 	eng.ImportAssets("crown.png", "next.png", "prev.png", "undo.png") // buttons
 	eng.ImportAssets("seed.png", "unsolvable.png")                    // more buttons
 	eng.ImportAssets("48:hack.ttf")                                   // fonts
@@ -107,8 +107,8 @@ func createGame(eng *vu.Engine, ww, wh int, save *Save) *game {
 	gm.prevButton.SetColor(1, 1, 1, 1).SetLayer(1)
 	gm.nextButton.SetColor(1, 1, 1, 1).SetLayer(1)
 	gm.seedButton.SetColor(1, 1, 1, 1).SetLayer(1)
-	gm.scoreIcon = gm.ui.AddModel("shd:icon", "msh:icon", "tex:color:crown").SetLayer(1)
-	gm.unsolvable = gm.ui.AddModel("shd:icon", "msh:icon", "tex:color:unsolvable").SetLayer(3)
+	gm.scoreIcon = gm.ui.AddModel("shd:image2D", "msh:icon", "tex:color:crown").SetLayer(1)
+	gm.unsolvable = gm.ui.AddModel("shd:image2D", "msh:icon", "tex:color:unsolvable").SetLayer(3)
 
 	// create the UI text using double buffered text.
 	gm.text = image.NewNRGBA(image.Rect(0, 0, txtWidth, txtHeight))
@@ -120,7 +120,7 @@ func createGame(eng *vu.Engine, ww, wh int, save *Save) *game {
 	gm.number.SetColor(0, 0, 0, 1).SetLayer(2)
 
 	// load the 3D assets
-	eng.ImportAssets("card.shd", "tex3D.shd", "board.shd")   // shaders
+	eng.ImportAssets("card.shd", "image3D.shd", "board.shd") // shaders
 	eng.ImportAssets("card.glb")                             // card model
 	eng.ImportAssets("FC.png", "FD.png", "FH.png", "FS.png") // textures
 	eng.ImportAssets("empty.png")                            // more textures
@@ -137,7 +137,7 @@ func createGame(eng *vu.Engine, ww, wh int, save *Save) *game {
 	// place a 3D board quad behind the cards.
 	gm.board = gm.scene.AddModel("shd:board", "msh:quad")
 	gm.board.SetColor(0, 0, 0, 1)
-	gm.board.SetModelUniform("args4", []float32{float32(gm.ww), float32(gm.wh), 0.0, 0.0})
+	gm.board.SetModelUniform("f4", []float32{float32(gm.ww), float32(gm.wh), 0.0, 0.0})
 
 	// create 16 empty card pile spots. Textures created in game::createCardAssets
 	pileTextures := []string{
@@ -147,7 +147,7 @@ func createGame(eng *vu.Engine, ww, wh int, save *Save) *game {
 	gm.piles = make([]*vu.Entity, 16)
 	for pid := range gm.piles {
 		tex := pileTextures[pid]
-		emptyPile := gm.scene.AddModel("shd:tex3D", "msh:card", "tex:color:"+tex)
+		emptyPile := gm.scene.AddModel("shd:image3D", "msh:card", "tex:color:"+tex)
 		emptyPile.SetScale(cardScale, cardScale, 0.0)
 		if pid >= int(FC) && pid <= int(FS) {
 			emptyPile.SetScale(cardScale*1.05, cardScale*1.05, 0.0)
@@ -183,7 +183,7 @@ func (gm *game) Resize(wx, wy, ww, wh int) {
 	// place the background to cover the app window behind the cards.
 	fw, fh := float64(ww), float64(wh)
 	gm.board.SetScale(fw, fh, 0.0).SetAt(0, 0, cardZ-0.5)
-	gm.board.SetModelUniform("args4", []float32{float32(gm.ww), float32(gm.wh), 0.0, 0.0})
+	gm.board.SetModelUniform("f4", []float32{float32(gm.ww), float32(gm.wh), 0.0, 0.0})
 
 	// place the UI elements.
 	// button sizes scale based on the available display width
@@ -312,7 +312,7 @@ func (gm *game) Update(eng *vu.Engine, in *vu.Input, delta time.Duration) {
 	// update background shader
 	timer := time.Since(gm.gameStart)
 	ticker := timer.Seconds()
-	gm.board.SetModelUniform("args4", []float32{float32(gm.ww), float32(gm.wh), float32(ticker), float32(gm.seed01)})
+	gm.board.SetModelUniform("f4", []float32{float32(gm.ww), float32(gm.wh), float32(ticker), float32(gm.seed01)})
 
 	// highlight buttons if over.
 	gm.handleHover(gm.mx, gm.my)

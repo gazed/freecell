@@ -1,4 +1,3 @@
-*.spv
 *.exe
 *.swp
 *.zip
@@ -8,3 +7,5 @@
 freecell
 deploy/deploy
 deploy/builds
+assets/shaders/*.shd
+assets/shaders/*.spv
