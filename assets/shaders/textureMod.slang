@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText : © 2026 Galvanized Logic Inc.
 // SPDX-License-Identifier: MIT
-//
-module modTexture;
+
+module textureMod;
 
 public struct SceneUniforms
 {
