@@ -58,6 +58,9 @@ func main() {
 	// - if the slang file is newer than any generated output.
 	requiresCompile := map[string]string{}
 	for _, name := range shaderNames {
+		requiresCompile[name] = "ok"
+	}
+	for _, name := range shaderNames {
 		slangInfo := slangs[name]
 		shdInfo, okShd := shds[name]
 		_, okVert := verts[name]
@@ -79,13 +82,12 @@ func main() {
 		case slangInfo.ModTime().After(shdInfo.ModTime()):
 			// the generated files exist, so they should all have the same time.
 			requiresCompile[name] = "slang updated"
-		default:
-			requiresCompile[name] = "ok"
 		}
 	}
 
-	// recompile shaders as needed.
-	for name, reason := range requiresCompile {
+	// recompile shaders as needed in alphabetical order.
+	for _, name := range shaderNames {
+		reason := requiresCompile[name]
 		switch {
 		case reason == "ok":
 			fmt.Printf("%-20s ok\n", name)
