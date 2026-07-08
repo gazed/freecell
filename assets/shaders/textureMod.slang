@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText : © 2026 Galvanized Logic Inc.
 // SPDX-License-Identifier: MIT
 
+// textureMod for shaders that import a single texture as the base color.
 module textureMod;
 
 public struct SceneUniforms
@@ -11,7 +12,7 @@ public struct SceneUniforms
 layout(set=0, binding=0) public ConstantBuffer<SceneUniforms> su;
 
 public static const int COLOR = 0;
-layout(set = 1, binding = 0) public uniform Sampler2D samplers[1];
+layout(set=1, binding=0) public uniform Sampler2D samplers[1];
 
 public struct ModelUniforms
 {
