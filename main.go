@@ -120,9 +120,12 @@ func (launch *launcher) Load(eng *vu.Engine) error {
 	return nil
 }
 
-// Update is the application engine callback each game "tick".
-func (launch *launcher) Update(eng *vu.Engine, in *vu.Input, delta time.Duration) {
-	launch.game.Update(eng, in, delta)
+// Update methods are the application engine callbacks
+func (launch *launcher) UpdateFrame(eng *vu.Engine, in *vu.Input, delta time.Duration, interpolate float64) {
+	launch.game.updateFrame(eng, in, delta)
+}
+func (launch *launcher) UpdateFixed(eng *vu.Engine, in *vu.Input, timestep time.Duration) {
+	launch.game.updateFixed(eng, in, timestep)
 }
 
 // Resize is called by the engine when the window size changes.

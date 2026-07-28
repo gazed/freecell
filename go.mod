@@ -3,7 +3,7 @@ module github.com/gazed/freecell
 go 1.25.0
 
 require (
-	github.com/gazed/vu v0.72.0
+	github.com/gazed/vu v0.73.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
