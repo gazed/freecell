@@ -1,5 +1,5 @@
-github.com/gazed/vu v0.73.0 h1:PKsv5d4SVqEfWM80Hpv6BrDRxMc6GlI+yRyZv4p2vVQ=
-github.com/gazed/vu v0.73.0/go.mod h1:OcQxFqYcxeogap48ADqj2JE+FCZMYlHO7ekLjJ+ZX4E=
+github.com/gazed/vu v0.74.0 h1:9fZOO7zMosA4jxWpyDuCtgWCiBaDQ/ideXPJCw9zf3c=
+github.com/gazed/vu v0.74.0/go.mod h1:OcQxFqYcxeogap48ADqj2JE+FCZMYlHO7ekLjJ+ZX4E=
 golang.org/x/image v0.44.0 h1:+tDekMZED9+LrtB3G5xzRggpVh9CARjZqROla3R3R+I=
 golang.org/x/image v0.44.0/go.mod h1:V8K3KE9KKKE+pLpQDOeN18w9oacNSvy1tDOirTu4xtY=
 golang.org/x/sys v0.47.0 h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=

@@ -294,9 +294,9 @@ func (gm *game) camVerticalDistanceToTargetTop(FOV, size float64) float64 {
 }
 
 // ============================================================================
-// UpdateFrame is the application engine callback called once per
+// frameUpdate is the application engine callback called once per
 // engine render where delta is the elapsed time since the last call.
-func (gm *game) updateFrame(eng *vu.Engine, in *vu.Input, delta time.Duration) {
+func (gm *game) frameUpdate(eng *vu.Engine, in *vu.Input, delta time.Duration) {
 
 	// check for serious problems.
 	if eng.LoadErrors() {
@@ -341,7 +341,7 @@ func (gm *game) updateFrame(eng *vu.Engine, in *vu.Input, delta time.Duration) {
 
 	// ignore user input until the animation completes.
 	if gm.anim != nil {
-		return // animations handle in updateFixed callback.
+		return // animations handle in fixedUpdate callback.
 	}
 
 	// Actions depend on game state
@@ -407,8 +407,8 @@ func (gm *game) updateFrame(eng *vu.Engine, in *vu.Input, delta time.Duration) {
 	}
 }
 
-// updateFixed is called with a fixed timestep.
-func (gm *game) updateFixed(eng *vu.Engine, in *vu.Input, timestep time.Duration) {
+// fixedUpdate is called with a fixed timestep.
+func (gm *game) fixedUpdate(eng *vu.Engine, in *vu.Input, timestep time.Duration) {
 
 	// handle animations so they are independent of display framerate.
 	if gm.anim != nil {

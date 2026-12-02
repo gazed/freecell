@@ -120,12 +120,15 @@ func (launch *launcher) Load(eng *vu.Engine) error {
 	return nil
 }
 
+// called once all outstanding assets have loaded.
+func (launch *launcher) Loaded(eng *vu.Engine) {}
+
 // Update methods are the application engine callbacks
-func (launch *launcher) UpdateFrame(eng *vu.Engine, in *vu.Input, delta time.Duration, interpolate float64) {
-	launch.game.updateFrame(eng, in, delta)
+func (launch *launcher) FrameUpdate(eng *vu.Engine, in *vu.Input, delta time.Duration, interpolate float64) {
+	launch.game.frameUpdate(eng, in, delta)
 }
-func (launch *launcher) UpdateFixed(eng *vu.Engine, in *vu.Input, timestep time.Duration) {
-	launch.game.updateFixed(eng, in, timestep)
+func (launch *launcher) FixedUpdate(eng *vu.Engine, in *vu.Input, timestep time.Duration) {
+	launch.game.fixedUpdate(eng, in, timestep)
 }
 
 // Resize is called by the engine when the window size changes.
